@@ -8,19 +8,28 @@
     <meta name="theme-color" content="#000000">
 
     <title>Christopher Lam - Engineering & Design Portfolio</title>
+    <!-- Link previews (iMessage, LinkedIn, Slack…) -->
+    <meta property="og:site_name" content="Christopher Lam">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Christopher Lam - Engineering &amp; Design Portfolio">
+    <meta property="og:description" content="Christopher Lam - Engineering and Design Portfolio">
+    <meta property="og:url" content="https://www.clbears.com/">
+    <meta property="og:image" content="https://www.clbears.com/assets/images/home/montagna.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Font with optimized loading -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/fav.svg" type="image/svg+xml">
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
     <!-- Mobile Redirect Script -->
@@ -174,7 +183,7 @@
         <div class="grid-item" id="montagna">
             <img src="/assets/images/home/montagna.jpeg"
                  alt="Montagna"
-                 loading="lazy">
+                 fetchpriority="high">
             <p>somewhere in the Canadian Rockies</p>
         </div>
 

@@ -7,14 +7,24 @@
     <meta name="theme-color" content="#000000">
     <meta name="robots" content="noindex">
 
+    <meta name="description" content="A log entry by Christopher Lam.">
+
     <title>Log - Christopher Lam</title>
+    <!-- Link previews (iMessage, LinkedIn, Slack…) -->
+    <meta property="og:site_name" content="Christopher Lam">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Log - Christopher Lam">
+    <meta property="og:description" content="A log entry by Christopher Lam.">
+    <meta property="og:url" content="https://www.clbears.com/log.html">
+    <meta property="og:image" content="https://www.clbears.com/assets/images/home/montagna.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Font with optimized loading -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/fav.svg" type="image/svg+xml">
@@ -101,6 +111,7 @@
             color: var(--color-secondary);
         }
     </style>
+    <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -144,13 +155,14 @@
     <!-- Markdown renderer -->
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
     <script src="/js/main.js"></script>
+    <script src="/js/print.js"></script>
     <script>
         (function () {
             const post = document.getElementById("post");
 
             // Read the requested slug and reject anything that isn't a safe filename
             const slug = new URLSearchParams(window.location.search).get("p") || "";
-            if (!/^[a-z0-9-]+$/.test(slug)) {
+            if (!/^[A-Za-z0-9-]+$/.test(slug)) {
                 post.textContent = "Post not found.";
                 return;
             }
