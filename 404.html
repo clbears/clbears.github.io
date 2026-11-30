@@ -10,6 +10,14 @@
 
     <title>Cancelled - Christopher Lam</title>
 
+    <!-- Phones get the mobile site's look (css/phone.css), detected the same
+         way as the rest of the site, which redirects phones elsewhere. -->
+    <script>
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            document.documentElement.classList.add("mobile");
+        }
+    </script>
+
     <!-- GitHub Pages serves this for every missing address, at that address,
          so every path here is absolute. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,7 +111,62 @@
             margin: 22px 0 0;
             line-height: 1.7;
         }
+
+        tr.mobile-only {
+            display: none;
+        }
+
+        /* ---- Phones: the shared mobile look is in css/phone.css; the
+           board itself needs the full width and a lighter grid. ---- */
+        .mobile tr.mobile-only {
+            display: table-row;
+        }
+
+        .mobile main {
+            width: auto;
+        }
+
+        .mobile #board {
+            margin: 8vh 0 0;
+        }
+
+        .mobile .board th,
+        .mobile .board td {
+            padding: 2.4vw 3vw 2.4vw 0;
+            font-size: 3vw;
+        }
+
+        .mobile .board td a,
+        .mobile .board td span {
+            font-size: 3vw;
+        }
+
+        /* Platform numbers don't earn the width on a phone. */
+        .mobile .board th:nth-child(3),
+        .mobile .board td:nth-child(3) {
+            display: none;
+        }
+
+        .mobile .board .announcement td {
+            white-space: normal;
+            color: var(--color-secondary);
+        }
+
+        .mobile .board .desktop-only td {
+            color: var(--color-secondary);
+        }
+
+        /* The unlinked names keep the board's type (styles.css sizes "*"). */
+        .board td span {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        .mobile .board-note {
+            max-width: none;
+        }
     </style>
+    <link rel="stylesheet" href="/css/phone.css">
     <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
@@ -134,6 +197,11 @@
         <a href="mailto:cjlbears@gmail.com">cjlbears@gmail.com</a>
     </header>
 
+    <!-- Phones: the mobile site's header -->
+    <header class="mobile-head">
+        <h1><a href="/index_mobile.html">Christopher Lam</a></h1>
+    </header>
+
     <!-- Main Content -->
     <main>
         <section id="board" aria-label="Departures">
@@ -160,23 +228,29 @@
                     </tr>
                     <tr>
                         <td data-depart="2">--:--</td>
-                        <td><a href="/index.html" data-flap>Home</a></td>
+                        <td><a href="/index.html" data-mobile-href="/index_mobile.html" data-flap>Home</a></td>
                         <td data-flap>1</td>
                         <td data-flap>Boarding</td>
                     </tr>
-                    <tr>
+                    <tr class="mobile-only">
+                        <td data-depart="4">--:--</td>
+                        <td><a href="/aboutMe_mobile.html" data-flap>About</a></td>
+                        <td data-flap>1</td>
+                        <td data-flap>On time</td>
+                    </tr>
+                    <tr class="desktop-only">
                         <td data-depart="6">--:--</td>
                         <td><a href="/photos.html" data-flap>Photos</a></td>
                         <td data-flap>2</td>
                         <td data-flap>On time</td>
                     </tr>
-                    <tr>
+                    <tr class="desktop-only">
                         <td data-depart="11">--:--</td>
                         <td><a href="/projects.html" data-flap>Projects</a></td>
                         <td data-flap>3</td>
                         <td data-flap>On time</td>
                     </tr>
-                    <tr>
+                    <tr class="desktop-only">
                         <td data-depart="17">--:--</td>
                         <td><a href="/resume.html" data-flap>Resume</a></td>
                         <td data-flap>4</td>
@@ -213,6 +287,22 @@
             let path = decodeURIComponent(location.pathname) || "/";
             if (path.length > 26) path = path.slice(0, 25) + "…";
             lost.textContent = path;
+
+            // Phones: Home goes to the mobile home; pages that only exist on
+            // desktop stay on the board, unlinked, marked "Desktop only".
+            if (document.documentElement.classList.contains("mobile")) {
+                document.querySelectorAll("[data-mobile-href]").forEach((a) => { a.href = a.dataset.mobileHref; });
+                document.querySelectorAll("tr.desktop-only").forEach((row) => {
+                    const link = row.querySelector("a");
+                    const name = document.createElement("span");
+                    name.textContent = link.textContent;
+                    name.setAttribute("data-flap", "");
+                    link.replaceWith(name);
+                    row.lastElementChild.textContent = "Desktop only";
+                });
+            } else {
+                document.querySelectorAll("tr.mobile-only").forEach((row) => row.remove());
+            }
 
             // Departure times off the site's (corrected) clock, in the same
             // San Francisco time and style as the letterhead clock.
