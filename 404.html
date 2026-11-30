@@ -10,8 +10,8 @@
 
     <title>Cancelled - Christopher Lam</title>
 
-    <!-- Phones get the mobile layout, detected the same way as the rest of
-         the site (which redirects phones to /index_mobile.html). -->
+    <!-- Phones get the mobile site's look (css/phone.css), detected the same
+         way as the rest of the site, which redirects phones elsewhere. -->
     <script>
         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
             document.documentElement.classList.add("mobile");
@@ -112,56 +112,33 @@
             line-height: 1.7;
         }
 
-        .mobile-head,
-        .mobile-only {
+        tr.mobile-only {
             display: none;
         }
 
-        /* ---- Phones: the mobile site's single centred column ---- */
-        .mobile #bar,
-        .mobile #letterhead {
-            display: none;
-        }
-
-        .mobile body {
-            padding: 0 20px;
-        }
-
-        .mobile .mobile-head {
-            display: block;
-            padding-top: 10vh;
-            text-align: center;
-        }
-
-        .mobile .mobile-head a {
-            font-size: 3.6vw;
-            font-weight: 600;
-        }
-
+        /* ---- Phones: the shared mobile look is in css/phone.css; the
+           board itself needs the full width and a lighter grid. ---- */
         .mobile tr.mobile-only {
             display: table-row;
+        }
+
+        .mobile main {
+            width: auto;
         }
 
         .mobile #board {
             margin: 8vh 0 0;
         }
 
-        .mobile .board-label,
-        .mobile .board th {
-            font-size: 2.6vw;
-        }
-
         .mobile .board th,
         .mobile .board td {
             padding: 2.4vw 3vw 2.4vw 0;
+            font-size: 3vw;
         }
 
-        .mobile .board td,
         .mobile .board td a,
-        .mobile .board-note,
-        .mobile footer,
-        .mobile footer .motto-link {
-            font-size: 3.4vw;
+        .mobile .board td span {
+            font-size: 3vw;
         }
 
         /* Platform numbers don't earn the width on a phone. */
@@ -171,8 +148,8 @@
         }
 
         .mobile .board .announcement td {
-            font-size: 2.6vw;
             white-space: normal;
+            color: var(--color-secondary);
         }
 
         .mobile .board .desktop-only td {
@@ -185,10 +162,11 @@
             font-weight: inherit;
         }
 
-        .mobile footer {
-            padding: 8vh 0 6vh;
+        .mobile .board-note {
+            max-width: none;
         }
     </style>
+    <link rel="stylesheet" href="/css/phone.css">
     <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
@@ -221,7 +199,7 @@
 
     <!-- Phones: the mobile site's header -->
     <header class="mobile-head">
-        <a href="/index_mobile.html">Christopher Lam</a>
+        <h1><a href="/index_mobile.html">Christopher Lam</a></h1>
     </header>
 
     <!-- Main Content -->

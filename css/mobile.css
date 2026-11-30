@@ -32,6 +32,16 @@ h1 {
     font-weight: 600;
 }
 
+/* Same type roles as the desktop site: the name in DM Serif Text (the
+   letterhead), the motto in DM Serif Text italic (the footer), everything
+   else in IBM Plex Mono. */
+h1.name {
+    font-family: 'DM Serif Text', Georgia, serif;
+    font-size: 1.3em;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
 p {
     margin: 5px 0;
     color: #000;
@@ -74,5 +84,8 @@ p.description {
 .motto a,
 .motto a:hover {
     color: inherit;
-    font-weight: inherit;
+    font-family: 'DM Serif Text', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15em;
+    font-weight: 400;
 }
