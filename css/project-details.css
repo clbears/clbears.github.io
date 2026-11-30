@@ -503,21 +503,4 @@
     }
 }
 
-/* ===================================
-   Print
-   =================================== */
-@media print {
-    .project--full {
-        grid-template-columns: 1fr;
-    }
-
-    #projectHero img,
-    #projectGallery img {
-        max-height: none;
-        border: 1px solid black;
-    }
-
-    .note-block {
-        border-bottom-color: black;
-    }
-}
+/* Print layouts live in css/print.css, linked last on every page. */
