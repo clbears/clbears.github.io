@@ -1,9 +1,9 @@
 ## Aug 23, 2026
 The project is "done." I hope to work on it and make it better when I return, but I'm happy I could make an MVP for my friend before I left.
 
-<video src="/assets/images/projects/daisyPedal/demo.mp4" controls playsinline loop></video>
+<video src="/assets/images/projects/daisyPedal/demo.mp4" poster="/assets/images/projects/daisyPedal/demoPoster.jpeg" preload="none" controls playsinline loop></video>
 
-<video src="/assets/images/projects/daisyPedal/britishEngineering.mp4" controls playsinline loop></video>
+<video src="/assets/images/projects/daisyPedal/britishEngineering.mp4" poster="/assets/images/projects/daisyPedal/britishEngineeringPoster.jpeg" preload="none" controls playsinline loop></video>
 
 ## Aug 18, 2026
 
@@ -13,7 +13,7 @@ Today I designed the layout for the pedal. Because there are so many different m
 
 This project really started. We got some effects going and actually hearing them.
 
-<video src="/assets/images/projects/daisyPedal/testing.mp4" controls playsinline loop></video>
+<video src="/assets/images/projects/daisyPedal/testing.mp4" poster="/assets/images/projects/daisyPedal/testingPoster.jpeg" preload="none" controls playsinline loop></video>
 
 ## Pre Aug 16, 2026
 

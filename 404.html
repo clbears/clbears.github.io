@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This page doesn't exist.">
+    <meta name="author" content="Christopher Lam">
+    <meta name="theme-color" content="#000000">
+    <meta name="robots" content="noindex">
+
+    <title>Cancelled - Christopher Lam</title>
+
+    <!-- GitHub Pages serves this for every missing address, at that address,
+         so every path here is absolute. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/images/fav.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+        /* A station departure board, to go with the Swiss railway clock in
+           the letterhead. The missing page is the cancelled train. Ink on
+           paper, hairline rules — no lit-up board, no background. */
+        #board {
+            margin: clamp(40px, 6vw, 104px) var(--spacing-md) 0;
+            max-width: 980px;
+        }
+
+        .board-label {
+            margin: 0 0 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-secondary);
+        }
+
+        .board {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px solid var(--color-primary);
+        }
+
+        .board th,
+        .board td {
+            padding: 9px 18px 9px 0;
+            border-bottom: 1px solid #cfcfcf;
+            text-align: left;
+            white-space: pre;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .board th {
+            font-size: 10px;
+            font-weight: var(--font-weight-normal);
+            color: var(--color-secondary);
+        }
+
+        .board td,
+        .board td a {
+            font-size: clamp(13px, 0.6rem + 0.45vw, 17px);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .board td:last-child,
+        .board th:last-child {
+            padding-right: 0;
+        }
+
+        /* The page you asked for. */
+        .board .cancelled td {
+            border-bottom: 0;
+            padding-bottom: 2px;
+        }
+
+        .board .cancelled .destination {
+            text-decoration: line-through;
+            text-decoration-thickness: 1px;
+        }
+
+        .board .announcement td {
+            padding-top: 0;
+            font-size: 11px;
+            font-weight: var(--font-weight-normal);
+            letter-spacing: 0.08em;
+            text-transform: none;
+            color: var(--color-secondary);
+        }
+
+        .board .remark-now::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin: 0 0.6em 0.15em 0;
+            border-radius: 50%;
+            background: var(--color-accent);
+        }
+
+        .board-note {
+            max-width: 62ch;
+            margin: 22px 0 0;
+            line-height: 1.7;
+        }
+    </style>
+    <link rel="stylesheet" href="/css/print.css" media="print">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav id="bar" role="navigation" aria-label="Main navigation">
+        <a href="/photos.html">photos</a>
+        <a href="/projects.html">projects</a>
+        <a href="/resume.html">resume</a>
+    </nav>
+
+    <!-- Header/Letterhead -->
+    <header id="letterhead">
+        <a class="letterhead-name" href="/index.html" aria-label="Home"> Christopher Lam </a>
+        <br>
+        <a href="https://www.google.com/maps/place/San+Francisco,+CA/@37.757807,-122.5200005,12z/data=!3m1!4b1!4m6!3m5!1s0x80859a6d00690021:0x4a501367f076adff!8m2!3d37.7749295!4d-122.4194155!16zL20vMGQ2bHA?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank"
+           rel="noopener noreferrer">San Francisco California</a>
+        <br>
+        <a href="https://www.instagram.com/topher_lam/"
+           target="_blank"
+           rel="noopener noreferrer">@topher_lam</a>
+        <a href="https://youtu.be/tH63sBOTIeQ"
+           id="time"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Current time"></a>
+        <br>
+        <a href="mailto:cjlbears@gmail.com">cjlbears@gmail.com</a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section id="board" aria-label="Departures">
+            <p class="board-label">Departures</p>
+            <table class="board">
+                <thead>
+                    <tr>
+                        <th scope="col">Time</th>
+                        <th scope="col">Destination</th>
+                        <th scope="col">Platform</th>
+                        <th scope="col">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="cancelled">
+                        <td data-depart="0">--:--</td>
+                        <td class="destination" id="lost" data-flap>/this-page</td>
+                        <td data-flap>404</td>
+                        <td class="remark-now" data-flap>Cancelled</td>
+                    </tr>
+                    <tr class="announcement">
+                        <td></td>
+                        <td colspan="3">Zug fällt aus · Train supprimé · Treno soppresso · This page does not exist</td>
+                    </tr>
+                    <tr>
+                        <td data-depart="2">--:--</td>
+                        <td><a href="/index.html" data-flap>Home</a></td>
+                        <td data-flap>1</td>
+                        <td data-flap>Boarding</td>
+                    </tr>
+                    <tr>
+                        <td data-depart="6">--:--</td>
+                        <td><a href="/photos.html" data-flap>Photos</a></td>
+                        <td data-flap>2</td>
+                        <td data-flap>On time</td>
+                    </tr>
+                    <tr>
+                        <td data-depart="11">--:--</td>
+                        <td><a href="/projects.html" data-flap>Projects</a></td>
+                        <td data-flap>3</td>
+                        <td data-flap>On time</td>
+                    </tr>
+                    <tr>
+                        <td data-depart="17">--:--</td>
+                        <td><a href="/resume.html" data-flap>Resume</a></td>
+                        <td data-flap>4</td>
+                        <td data-flap>On time</td>
+                    </tr>
+                    <tr>
+                        <td data-depart="24">--:--</td>
+                        <td><a href="/log.html" data-flap>Log</a></td>
+                        <td data-flap>5</td>
+                        <td data-flap>On time</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="board-note">
+                The page you were travelling to doesn't exist. It may have moved, or it
+                never left the depot. Please choose another departure. We apologise for
+                any inconvenience.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Christopher Lam. <a class="motto-link" href="/log.html">Ad Astra per Aspera</a>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            // The address that wasn't found, as the cancelled destination.
+            const lost = document.getElementById("lost");
+            let path = decodeURIComponent(location.pathname) || "/";
+            if (path.length > 26) path = path.slice(0, 25) + "…";
+            lost.textContent = path;
+
+            // Departure times off the site's (corrected) clock, in the same
+            // San Francisco time and style as the letterhead clock.
+            const formatter = new Intl.DateTimeFormat("en-US", {
+                timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", hour12: true,
+            });
+            const now = () => (window.siteClock ? window.siteClock.now() : new Date());
+            document.querySelectorAll("[data-depart]").forEach((cell) => {
+                const t = new Date(now().getTime() + Number(cell.dataset.depart) * 60000);
+                cell.textContent = formatter.format(t).replace(/\s?[AP]M$/, "");
+                cell.setAttribute("data-flap", "");
+            });
+
+            // Split-flap: every cell rolls through the flaps before landing on
+            // its text, letters settling left to right, rows a beat apart.
+            const FLAPS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:/-.";
+            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function flap(el, delay) {
+                const target = el.textContent;
+                if (still) return;
+                const turns = Array.from(target, (ch, i) =>
+                    FLAPS.includes(ch.toUpperCase()) ? 4 + i * 2 + Math.floor(Math.random() * 5) : 0);
+                const start = Array.from(target, () => Math.floor(Math.random() * FLAPS.length));
+                el.textContent = " ".repeat(target.length);
+                let step = 0;
+                setTimeout(function turn() {
+                    let settled = true;
+                    el.textContent = Array.from(target, (ch, i) => {
+                        if (step >= turns[i]) return ch;
+                        settled = false;
+                        return FLAPS[(start[i] + step) % FLAPS.length];
+                    }).join("");
+                    step++;
+                    if (!settled) setTimeout(turn, 42);
+                }, delay);
+            }
+
+            document.querySelectorAll(".board tbody tr").forEach((row, r) => {
+                row.querySelectorAll("[data-flap]").forEach((cell, c) => flap(cell, r * 160 + c * 60));
+            });
+        })();
+    </script>
+</body>
+</html>

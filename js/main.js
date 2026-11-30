@@ -44,6 +44,13 @@ function initializeTimer() {
     const timeElement = document.getElementById("time");
     if (!timeElement) return;
 
+    // Corrects for a visitor's computer clock being off (see js/clock-sync.js).
+    if (!window.siteClock) {
+        const sync = document.createElement("script");
+        sync.src = "/js/clock-sync.js";
+        document.head.appendChild(sync);
+    }
+
     const formatter = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Los_Angeles",
         hour: "numeric",
@@ -53,17 +60,18 @@ function initializeTimer() {
     });
 
     function tick() {
-        const now = new Date();
-        const elapsed = now.getSeconds() + now.getMilliseconds() / 1000;
+        const now = window.siteClock ? window.siteClock.now() : new Date();
 
-        if (elapsed < 58) {
-            const parts = formatter.formatToParts(now);
-            const h = parts.find(p => p.type === "hour").value;
-            const m = parts.find(p => p.type === "minute").value;
-            const s = parts.find(p => p.type === "second").value;
-            const cs = Math.floor(now.getMilliseconds() / 10).toString().padStart(2, "0");
-            timeElement.innerHTML = `${h}:${m}:${s}.${cs}`;
-        }
+        // During the pause, show exactly :58.00, not whichever frame happened
+        // to come last before it (often .98 or .99).
+        if (now.getSeconds() >= 58) now.setSeconds(58, 0);
+
+        const parts = formatter.formatToParts(now);
+        const h = parts.find(p => p.type === "hour").value;
+        const m = parts.find(p => p.type === "minute").value;
+        const s = parts.find(p => p.type === "second").value;
+        const cs = Math.floor(now.getMilliseconds() / 10).toString().padStart(2, "0");
+        timeElement.innerHTML = `${h}:${m}:${s}.${cs}`;
 
         requestAnimationFrame(tick);
     }
