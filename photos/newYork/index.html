@@ -2,10 +2,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Photographs from New York by Christopher Lam.">
     <title>New York — Photos</title>
+    <!-- Link previews (iMessage, LinkedIn, Slack…) -->
+    <meta property="og:site_name" content="Christopher Lam">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="New York — Photographs by Christopher Lam">
+    <meta property="og:description" content="Photographs from New York by Christopher Lam.">
+    <meta property="og:url" content="https://www.clbears.com/photos/newYork/">
+    <meta property="og:image" content="https://www.clbears.com/photos/newYork/thumbs/newYork9p.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/images/fav.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
     <style>
@@ -106,6 +115,7 @@
             background: #fff;
         }
     </style>
+    <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
     <div id="bar">
@@ -135,6 +145,7 @@
     <div class="lightbox" id="lightbox">
         <img src="" alt="">
     </div>
+    <script src="/js/clock-sync.js"></script>
 </body>
 <script>
     const gallery = {
@@ -177,12 +188,12 @@
 
         const img = document.createElement("img");
         img.loading = "eager";
-        img.src = gallery.basePath + file;
+        img.src = gallery.basePath + "thumbs/" + file;
         img.alt = `${gallery.title} photo`;
 
         figure.addEventListener("click", () => {
             lightbox.classList.add("active");
-            lightboxImg.src = img.src;
+            lightboxImg.src = gallery.basePath + file; // full size; the grid shows thumbs/
             lightboxImg.alt = img.alt;
         });
 
@@ -199,7 +210,7 @@
                 const img = new Image();
                 img.onload = () => resolve(img.naturalHeight / img.naturalWidth);
                 img.onerror = () => resolve(1.25);
-                img.src = gallery.basePath + file;
+                img.src = gallery.basePath + "thumbs/" + file;
             }))
         ).then(ratios => { cachedRatios = ratios; return ratios; });
     };
@@ -245,25 +256,18 @@
     });
 
     const timeNode = document.getElementById("time");
-    let updateTimer = true;
+    // Swiss railway clock, as in js/main.js: the display holds for the last
+    // two seconds of every minute (:58 and :59), then moves on with the minute.
+    // True time even if the computer's clock is off (js/clock-sync.js).
     const updateTime = () => {
-        const date = new Date();
+        const date = window.siteClock ? window.siteClock.now() : new Date();
+        // During the pause, show exactly :58.00, not the last frame before it.
+        if (date.getSeconds() >= 58) date.setSeconds(58, 0);
         const time = date.toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles" });
-        timeNode.textContent = time.split(" ")[0] + "." + date.getMilliseconds().toString().slice(0, 2);
+        timeNode.textContent = time.split(" ")[0] + "." + String(date.getMilliseconds()).padStart(3, "0").slice(0, 2);
     };
     updateTime();
-    setInterval(() => {
-        if (updateTimer) updateTime();
-    }, 1);
-
-    const pauseTimer = () => {
-        updateTimer = false;
-        setTimeout(() => (updateTimer = true), 1500);
-    };
-
-    setTimeout(() => {
-        pauseTimer();
-        setInterval(pauseTimer, 60000);
-    }, 60000);
+    setInterval(updateTime, 1);
 </script>
+<script src="/js/print.js"></script>
 </html>
