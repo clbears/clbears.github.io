@@ -784,21 +784,4 @@ footer {
     }
 }
 
-/* ===================================
-   Print Styles
-   =================================== */
-@media print {
-    #bar,
-    #time {
-        display: none;
-    }
-
-    body {
-        background: white;
-        color: black;
-    }
-
-    a {
-        text-decoration: underline;
-    }
-}
+/* Print layouts live in css/print.css, linked last on every page. */
