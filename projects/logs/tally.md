@@ -1,9 +1,9 @@
 ## Aug 25, 2026
 Assembled everything and delivered it to my friend.
 
-<video src="/assets/images/projects/tally/click.mp4" controls playsinline muted loop></video>
+<video src="/assets/images/projects/tally/click.mp4" poster="/assets/images/projects/tally/tallyHero.jpeg" preload="none" controls playsinline muted loop></video>
 
-<video src="/assets/images/projects/tally/place.mp4" controls playsinline muted loop></video>
+<video src="/assets/images/projects/tally/place.mp4" poster="/assets/images/projects/tally/placePoster.jpeg" preload="none" controls playsinline muted loop></video>
 
 ## Aug 24, 2026
 Printed the final print.
@@ -35,7 +35,7 @@ Now to address the elephant in the room. The magnetic charger is a neat idea, bu
 
 It also looks really ugly, I know. I have had to look at it in every iteration. I'm probably going to buy a 90 deg adapter to place the charger at the rear, and then make a charging dock to prevent any bad torques.
 
-<video src="/assets/images/projects/tally/magnet.mp4" controls playsinline muted loop></video>
+<video src="/assets/images/projects/tally/magnet.mp4" poster="/assets/images/projects/tally/magnetPoster.jpeg" preload="none" controls playsinline muted loop></video>
 
 ## Aug 14, 2026
 10:31 AM:
