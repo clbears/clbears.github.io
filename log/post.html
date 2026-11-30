@@ -10,6 +10,14 @@
     <meta name="description" content="A log entry by Christopher Lam.">
 
     <title>Log - Christopher Lam</title>
+
+    <!-- Phones get the mobile site's look (css/phone.css), detected the same
+         way as the rest of the site, which redirects phones elsewhere. -->
+    <script>
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            document.documentElement.classList.add("mobile");
+        }
+    </script>
     <!-- Link previews (iMessage, LinkedIn, Slack…) -->
     <meta property="og:site_name" content="Christopher Lam">
     <meta property="og:type" content="website">
@@ -111,6 +119,7 @@
             color: var(--color-secondary);
         }
     </style>
+    <link rel="stylesheet" href="/css/phone.css">
     <link rel="stylesheet" href="/css/print.css" media="print">
 </head>
 <body>
@@ -141,11 +150,19 @@
         <a href="mailto:cjlbears@gmail.com">cjlbears@gmail.com</a>
     </header>
 
+    <!-- Phones: the mobile site's header -->
+    <header class="mobile-head">
+        <h1><a href="/index_mobile.html">Christopher Lam</a></h1>
+        <p><a href="/log.html">go back</a></p>
+    </header>
+
     <!-- Main Content -->
     <a class="post-back" href="/log.html">&larr; log</a>
     <main>
         <article id="post">Loading&hellip;</article>
     </main>
+    <p class="mobile-foot"><a href="/log.html">go back</a></p>
+
 
     <!-- Footer -->
     <footer>

@@ -1,0 +1,140 @@
+/* ===================================
+   Phone layout for the desktop pages a phone can reach
+
+   Most pages send phones to /index_mobile.html. The log, its posts and the
+   404 page don't, so on a phone (html.mobile — set in each page's head by
+   the same user-agent test the redirects use) they take the mobile site's
+   look from css/mobile.css: one centred column, text at 3vw, the name on
+   top, the motto as a grey signature line. The fonts keep their desktop
+   roles: DM Serif Text for the name and motto, DM Serif Display for post
+   titles, IBM Plex Mono for everything else.
+   Nothing here applies on desktop.
+   =================================== */
+
+.mobile-head,
+.mobile-foot {
+    display: none;
+}
+
+.mobile #bar,
+.mobile #letterhead,
+.mobile .page-back,
+.mobile .post-back {
+    display: none;
+}
+
+.mobile body {
+    padding: 0 20px;
+}
+
+/* The mobile site's single text size. */
+.mobile * {
+    font-size: 3vw;
+    line-height: 1.5;
+}
+
+/* ---- Name on top, like index_mobile / aboutMe_mobile ---- */
+.mobile .mobile-head {
+    display: block;
+    padding-top: 12vh;
+    text-align: center;
+}
+
+/* The name: DM Serif Text, as in the desktop letterhead and on
+   index_mobile.html. */
+.mobile .mobile-head h1 {
+    margin: 0 0 10px;
+}
+
+.mobile .mobile-head h1 a {
+    font-family: var(--font-text);
+    font-size: 3.9vw;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.2;
+}
+
+.mobile .mobile-head p,
+.mobile .mobile-foot {
+    margin: 5px 0;
+    text-align: center;
+}
+
+.mobile .mobile-foot {
+    display: block;
+    margin-top: 24px;
+}
+
+/* ---- The column ---- */
+.mobile main {
+    width: 66.66%;
+    margin: 0 auto;
+}
+
+/* ---- Signature line ---- */
+.mobile footer {
+    margin: 24px 0 8vh;
+    padding: 0;
+    text-align: center;
+    color: #888;
+}
+
+.mobile footer .motto-link {
+    color: inherit;
+    font-size: 3.45vw;
+}
+
+/* ---- Log list ---- */
+.mobile #log {
+    margin: 8vh 0 0;
+    max-width: none;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+/* styles.css gives links "margin: inherit", which would hand each entry
+   the list's own top margin. */
+.mobile #log a {
+    margin: 0;
+}
+
+/* ---- A post: like the About page's text ---- */
+.mobile #post {
+    max-width: none;
+    margin: 8vh 0 0;
+}
+
+.mobile #post * {
+    font-size: 3vw;
+    line-height: 1.5;
+}
+
+.mobile #post h2,
+.mobile #post h3 {
+    font-weight: 600;
+}
+
+/* Post titles: DM Serif Display, as on desktop. */
+.mobile #post h1 {
+    margin: 0 0 1em;
+    font-family: var(--font-display);
+    font-size: 6.5vw;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.mobile #post h2,
+.mobile #post h3 {
+    margin: 1.5em 0 0.5em;
+}
+
+.mobile #post p {
+    margin: 0 0 1em;
+    text-align: justify;
+}
+
+.mobile #post code,
+.mobile #post pre code {
+    font-size: 2.6vw;
+}
