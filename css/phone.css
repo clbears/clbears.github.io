@@ -4,8 +4,8 @@
    Most pages send phones to /index_mobile.html. The log, its posts and the
    404 page don't, so on a phone (html.mobile — set in each page's head by
    the same user-agent test the redirects use) they take the mobile site's
-   look from css/mobile.css: one centred column, text at 3vw, the name on
-   top, the motto as a grey signature line. The fonts keep their desktop
+   look from css/mobile.css: one centered column, text at 3vw, the name on
+   top, the motto as a gray signature line. The fonts keep their desktop
    roles: DM Serif Text for the name and motto, DM Serif Display for post
    titles, IBM Plex Mono for everything else.
    Nothing here applies on desktop.
