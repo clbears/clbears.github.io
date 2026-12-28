@@ -439,9 +439,12 @@ body.print-landscape .lightbox.active {
 
 /* ===================================
    Portfolio — projects.html
-   Cover with contents, then exactly one page per project: a fixed-height
-   sheet where the photograph gives up space to the text, never the other
-   way round.
+   Cover with contents, then exactly one page per project: as tall as the
+   sheet it's printed on (any paper, either way up), where the photograph
+   gives up space to the text, never the other way round. Landscape puts
+   the text beside the photograph instead of under it.
+
+   tools/portfolio.py makes the PDF without the print dialog.
    =================================== */
 body:has(#printPortfolio) main,
 body:has(#printPortfolio) > footer {
@@ -455,6 +458,7 @@ body:has(#printPortfolio) > footer {
 }
 
 #printPortfolio {
+    container-type: inline-size;
     font-family: var(--font-family);
     font-size: 8.5pt;
 }
@@ -502,10 +506,11 @@ body:has(#printPortfolio) > footer {
     color: #727272;
 }
 
-/* 9.3in fits inside both Letter and A4 page areas. */
+/* In print, 100vh is the page inside its margins. The sliver off it keeps
+   rounding from pushing a blank page. */
 .pf-project {
     break-before: page;
-    height: 9.3in;
+    height: calc(100vh - 2pt);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -624,6 +629,69 @@ body:has(#printPortfolio) > footer {
     font-family: var(--font-text);
     font-style: italic;
     font-size: 9pt;
+}
+
+/* Landscape, told by width: orientation queries ignore @page's size. */
+@container (min-width: 8.5in) {
+    .pf-cover h1 {
+        margin-top: 0.3in;
+    }
+
+    .pf-contents {
+        margin-top: 0.3in;
+    }
+
+    .pf-contents li {
+        grid-template-columns: 0.35in 1fr 0.6in 3.6in;
+    }
+
+    .pf-project {
+        display: grid;
+        grid-template-columns: 3.9in minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "head head"
+            "meta meta"
+            "body figure"
+            "foot figure";
+        column-gap: 0.35in;
+    }
+
+    .pf-project:not(:has(.pf-figure)) {
+        grid-template-areas: "head head" "meta meta" "body body" "foot foot";
+    }
+
+    .pf-head { grid-area: head; }
+    .pf-meta { grid-area: meta; }
+    .pf-foot { grid-area: foot; }
+
+    .pf-figure {
+        grid-area: figure;
+        justify-content: flex-end;
+        margin: 0;
+    }
+
+    .pf-body {
+        grid-area: body;
+        display: block;
+    }
+
+    .pf-specs {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 3pt 12pt;
+        margin-bottom: 12pt;
+    }
+
+    .pf-specs dd {
+        margin: 0;
+        font-size: 7pt;
+    }
+
+    .pf-summary p {
+        font-size: 8.5pt;
+        line-height: 1.55;
+    }
 }
 
 /* ===================================
