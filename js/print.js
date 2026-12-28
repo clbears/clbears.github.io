@@ -6,7 +6,8 @@
 //                                    lightbox is open, a caption for a
 //                                    single-photo print.
 //   projects.html                  → #printPortfolio, one page per project
-//                                    the filters are showing.
+//                                    the filters are showing, or the ones
+//                                    named in the address (see initPortfolio).
 //   Project pages and log posts    → .print-links: anything paper can't hold
 //                                    (links, videos, embedded PDFs) gets a
 //                                    reference number and a QR code.
@@ -16,7 +17,7 @@
 // Nothing print-related downloads for someone just browsing. Preparation
 // (the QR library, and on projects.html the project details and photos)
 // starts on a sign of printing: Cmd/Ctrl held down, or the pointer leaving
-// through the top of the window towards the File menu. Cmd+P only waits —
+// through the top of the window toward the File menu. Cmd+P only waits —
 // briefly, with a progress cursor — if that isn't finished yet.
 (function () {
     "use strict";
@@ -359,9 +360,29 @@
     // ===================================
     // projects.html
     // ===================================
+    // The address can choose what goes in, which is how tools/portfolio.py
+    // drives it:
+    //   ?projects=tally,ledLamp   these, in this order, whatever the filters say
+    //   ?title=Selected+Work      instead of "Portfolio"
+    //   ?sheet=letter+landscape   the paper, instead of the print dialog's
     function initPortfolio() {
         const list = document.getElementById("projectList");
         if (!list) return;
+
+        const params = new URLSearchParams(location.search);
+        const chosen = (params.get("projects") || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const title = params.get("title") || "Portfolio";
+        const sheet = params.get("sheet") || "";
+        if (/^(letter|a4) (portrait|landscape)$/.test(sheet)) {
+            document.head.appendChild(el("style", null, `@page { size: ${sheet}; }`));
+        }
+
+        // Someone at the print dialog shouldn't wait long; the script can.
+        const patience = sheet ? 30000 : 2500;
+
+        // Printed addresses and QR codes always lead to the live site.
+        const publicUrl = (url) => (url.startsWith(location.origin) ? "https://www.clbears.com" + url.slice(location.origin.length) : url);
+        const slugOf = (a) => a.getAttribute("href").split("/").pop().replace(/\.html$/, "");
 
         // href -> details pulled from the project's own page (spec, summary, hero).
         const details = new Map();
@@ -370,12 +391,14 @@
 
         function parseDetails(html, url) {
             const doc = new DOMParser().parseFromString(html, "text/html");
-            const text = (node) => (node ? node.textContent.replace(/\s+/g, " ").trim() : "");
+            const text = (node) => (node ? node.textContent.replace(/\u2197/g, "").replace(/\s+/g, " ").trim() : "");
+            // "View the full issue" says nothing on paper; the QR code does it.
+            const onlyLink = (p) => { const a = p.querySelector("a"); return !!a && text(a) === text(p); };
             const hero = doc.querySelector("#projectHero img") || doc.querySelector("#projectHero video[poster]");
             const heroSrc = hero && (hero.getAttribute("src") && hero.tagName === "IMG" ? hero.getAttribute("src") : hero.getAttribute("poster"));
             return {
                 specs: Array.from(doc.querySelectorAll("#projectLabel dt")).map((dt) => [text(dt), text(dt.nextElementSibling)]),
-                summary: Array.from(doc.querySelectorAll("#projectSummary p")).map(text).filter(Boolean),
+                summary: Array.from(doc.querySelectorAll("#projectSummary p")).filter((p) => !onlyLink(p)).map(text).filter(Boolean),
                 meta: text(doc.querySelector("#projectMeta")),
                 hero: heroSrc ? new URL(heroSrc, url).href : null,
             };
@@ -410,8 +433,11 @@
         }
 
         function projectsShown() {
-            return Array.from(list.querySelectorAll(":scope > a[data-date]"))
-                .filter((a) => !a.classList.contains("filtered-out"))
+            const all = Array.from(list.querySelectorAll(":scope > a[data-date]"));
+            const shown = chosen.length
+                ? chosen.map((slug) => all.find((a) => slugOf(a) === slug)).filter(Boolean)
+                : all.filter((a) => !a.classList.contains("filtered-out"));
+            return shown
                 .map((a) => {
                     // main.js appends a date <span>; the name is the bare text.
                     const name = Array.from(a.childNodes)
@@ -423,7 +449,7 @@
                     return {
                         name,
                         href: a.getAttribute("href"),
-                        url: a.href,
+                        url: publicUrl(a.href),
                         date: date ? date.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "",
                         year: a.dataset.year || (date ? String(date.getFullYear()) : ""),
                         categories: (a.dataset.categories || "")
@@ -481,8 +507,8 @@
 
             // Cover + contents
             const cover = el("section", "pf-cover");
-            cover.appendChild(el("h1", null, "Portfolio"));
-            cover.appendChild(el("p", "pf-label", filterLabel()));
+            cover.appendChild(el("h1", null, title));
+            if (!chosen.length) cover.appendChild(el("p", "pf-label", filterLabel()));
             const printed = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
             cover.appendChild(el("p", "pf-label", `${projects.length} project${projects.length === 1 ? "" : "s"} · ${printed}`));
 
@@ -555,9 +581,9 @@
         tasks.push({
             prepare: async () => {
                 await loadQr();
-                await withTimeout(Promise.all(projectsShown().map((p) => fetchDetails(p.href))), 2500);
+                await withTimeout(Promise.all(projectsShown().map((p) => fetchDetails(p.href))), patience);
                 const root = render();
-                await withTimeout(Promise.all(Array.from(root.querySelectorAll("img")).map((img) => img.decode().catch(() => {}))), 2500);
+                await withTimeout(Promise.all(Array.from(root.querySelectorAll("img")).map((img) => img.decode().catch(() => {}))), patience);
             },
             ready: () => {
                 const root = document.getElementById("printPortfolio");

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cascadia Dashboards: Telemetry dashboards for the UBC Solar car, for the laptop, iPad and phone, built around finding a fault quickly.">
+    <meta name="author" content="Christopher Lam">
+    <title>Cascadia Dashboards - Christopher Lam</title>
+    <!-- Link previews (iMessage, LinkedIn, Slack…) -->
+    <meta property="og:site_name" content="Christopher Lam">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cascadia Dashboards - Christopher Lam">
+    <meta property="og:description" content="Telemetry dashboards for the UBC Solar car, for the laptop, iPad and phone, built around finding a fault quickly.">
+    <meta property="og:url" content="https://www.clbears.com/projects/cascadiaDashboards.html">
+    <meta property="og:image" content="https://www.clbears.com/assets/images/projects/cascadiaDashboards/ipadPit.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/images/fav.svg" type="image/svg+xml">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/project-details.css">
+    <link rel="stylesheet" href="/css/print.css" media="print">
+</head>
+<body class="project-page">
+    <!-- Mobile Redirect Script -->
+    <script>
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            window.location.href = '/index_mobile.html';
+        }
+    </script>
+
+    <!-- Navigation Bar -->
+    <nav id="bar" role="navigation" aria-label="Main navigation">
+        <a href="/photos.html">photos</a>
+        <a href="/projects.html" aria-current="page">projects</a>
+        <a href="/resume.html">resume</a>
+    </nav>
+
+    <!-- Header/Letterhead -->
+    <header id="letterhead">
+        <a class="letterhead-name" href="/index.html" aria-label="Home"> Christopher Lam </a>
+        <br>
+        <a href="https://www.google.com/maps/place/San+Francisco,+CA/@37.757807,-122.5200005,12z/data=!3m1!4b1!4m6!3m5!1s0x80859a6d00690021:0x4a501367f076adff!8m2!3d37.7749295!4d-122.4194155!16zL20vMGQ2bHA?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank"
+           rel="noopener noreferrer">San Francisco California</a>
+        <br>
+        <a href="https://www.instagram.com/topher_lam/"
+           target="_blank"
+           rel="noopener noreferrer">@topher_lam</a>
+        <a href="https://youtu.be/tH63sBOTIeQ"
+           id="time"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Current time"></a>
+        <br>
+        <a href="mailto:cjlbears@gmail.com">cjlbears@gmail.com</a>
+    </header>
+
+    <main id="projectGrid" class="project--full">
+        <h1 id="projectTitle">Cascadia Dashboards</h1>
+
+        <div id="projectInfo">
+            <dl id="projectLabel">
+                <dt>Date</dt>
+                <dd>October &ndash; December 2026</dd>
+                <dt>Medium</dt>
+                <dd>Grafana, InfluxDB, Python, Claude Code</dd>
+                <dt>Role</dt>
+                <dd>Dashboard design, fault simulator</dd>
+                <dt>For</dt>
+                <dd>UBC Solar</dd>
+                <dt>Code</dt>
+                <dd><a href="https://github.com/UBC-Solar/sunlink" target="_blank" rel="noopener noreferrer">github.com/UBC-Solar/sunlink &#8599;</a></dd>
+            </dl>
+
+            <div id="projectSummary">
+                <p>
+                    Cascadia is UBC Solar's fourth car. These dashboards show what four of its boards are doing: telemetry, motor, driver controls and steering. They are for the pit crew during a drive and for whoever is debugging on the bench.
+                </p>
+                <p>
+                    The people reading them are usually doing something else, like talking on the radio. So the screens stay gray until something is wrong, and then they say what it is. A fault that came and went stays marked as cleared, so nobody misses it.
+                </p>
+                <p>
+                    The phone and iPad versions start from one pit view. Find the board with the fault, tap it, and see why. You can't hover on a phone, so the limits are written in the titles.
+                </p>
+                <p>
+                    Most of these choices come from research on how people watch machines. Mica Endsley's work on situation awareness says that noticing a number is only the first step. You also have to know what it means and where it is heading, so the graphs have their limits drawn in.
+                </p>
+                <p>
+                    The gray comes from Bill Hollifield and Hector Perez, who write about control rooms: save bright color for what's abnormal. The FAA's design standard says color shouldn't be the only cue, so every color comes with a word. Christopher Wickens studied doing two things at once. Listening and reading can still compete when both are words, and the pit crew already has the radio, so the screens use few of them.
+                </p>
+                <p>
+                    I turned the reading into a Claude skill for the team. It asks who will use the dashboard, and what else they'll be doing, before it draws anything.
+                </p>
+            </div>
+
+            <div id="projectNotes">
+                <div class="note-block">
+                    How do you show a problem to someone who isn't looking?
+                </div>
+            </div>
+        </div>
+
+        <figure id="projectHero">
+            <img src="/assets/images/projects/cascadiaDashboards/ipadPit.png" alt="iPad pit dashboard: a table of four boards, with the motor board in red reading Fault and the motor at 140 degrees Celsius">
+        </figure>
+
+        <div id="projectGallery" class="gallery--even">
+            <figure class="gallery-card">
+                <img class="flip"
+                     src="/assets/images/projects/cascadiaDashboards/laptopDRD.png"
+                     alt="Laptop dashboards with a red fault banner across the top"
+                     data-image_list="/assets/images/projects/cascadiaDashboards/laptopDRD.png, /assets/images/projects/cascadiaDashboards/laptopMDI.png"
+                     loading="lazy">
+                <figcaption>Laptop &mdash; The banner is full width so you notice it out of the corner of your eye. Click to cycle.</figcaption>
+            </figure>
+            <figure class="gallery-card">
+                <img src="/assets/images/projects/cascadiaDashboards/ipadBoard.png" alt="iPad page for the motor board, with fault history beside the motor temperature graph" loading="lazy">
+                <figcaption>iPad &mdash; Which fault, when, and the graph that explains it. One button, back to the pit.</figcaption>
+            </figure>
+            <figure class="gallery-card">
+                <img class="flip"
+                     src="/assets/images/projects/cascadiaDashboards/phonePit.png"
+                     alt="Phone dashboards showing a motor overtemperature fault"
+                     data-image_list="/assets/images/projects/cascadiaDashboards/phonePit.png, /assets/images/projects/cascadiaDashboards/phoneBoard.png"
+                     loading="lazy">
+                <figcaption>Phone &mdash; One column, problems first. Click to cycle.</figcaption>
+            </figure>
+            <figure class="gallery-card">
+                <img src="/assets/images/projects/cascadiaDashboards/simulator.png" alt="Simulator control panel with buttons for faults on each board" loading="lazy">
+                <figcaption>Simulator &mdash; Breaks a pretend car on purpose, so the dashboards can be tested without the real one. All the data shown here came from it.</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+    <script src="/js/print.js"></script>
+</body>
+</html>

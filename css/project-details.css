@@ -323,7 +323,7 @@
     margin-inline: auto;
 }
 
-/* Keep the title on the left edge of that centred column (see brief). */
+/* Keep the title on the left edge of that centered column (see brief). */
 .project--full:not(:has(#projectHero)) > #projectTitle {
     max-width: calc(68 * 0.6rem);
     margin-inline: auto;
@@ -331,11 +331,11 @@
 
 /* ===================================
    VARIANT: .project--brief
-   One figure, centred measure, spec as a single ruled line.
+   One figure, centered measure, spec as a single ruled line.
    =================================== */
 /* #projectGrid sets an explicit `margin`, and an id beats a class — so the
    auto margins have to be applied at id-level specificity or the column
-   silently sits flush left instead of centred. */
+   silently sits flush left instead of centered. */
 #projectGrid.project--brief {
     max-width: 900px;
     margin-inline: auto;
@@ -489,7 +489,7 @@
     }
 
     /* Mobile browsers generally refuse to render PDFs inline; the panel's
-       label and link carry the content instead of an empty grey box. */
+       label and link carry the content instead of an empty gray box. */
     .project-doc iframe {
         display: none;
     }
