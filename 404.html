@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#000000">
     <meta name="robots" content="noindex">
 
-    <title>Cancelled - Christopher Lam</title>
+    <title>Canceled - Christopher Lam</title>
 
     <!-- Phones get the mobile site's look (css/phone.css), detected the same
          way as the rest of the site, which redirects phones elsewhere. -->
@@ -28,7 +28,7 @@
 
     <style>
         /* A station departure board, to go with the Swiss railway clock in
-           the letterhead. The missing page is the cancelled train. Ink on
+           the letterhead. The missing page is the canceled train. Ink on
            paper, hairline rules — no lit-up board, no background. */
         #board {
             margin: clamp(40px, 6vw, 104px) var(--spacing-md) 0;
@@ -77,12 +77,12 @@
         }
 
         /* The page you asked for. */
-        .board .cancelled td {
+        .board .canceled td {
             border-bottom: 0;
             padding-bottom: 2px;
         }
 
-        .board .cancelled .destination {
+        .board .canceled .destination {
             text-decoration: line-through;
             text-decoration-thickness: 1px;
         }
@@ -216,11 +216,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="cancelled">
+                    <tr class="canceled">
                         <td data-depart="0">--:--</td>
                         <td class="destination" id="lost" data-flap>/this-page</td>
                         <td data-flap>404</td>
-                        <td class="remark-now" data-flap>Cancelled</td>
+                        <td class="remark-now" data-flap>Canceled</td>
                     </tr>
                     <tr class="announcement">
                         <td></td>
@@ -265,8 +265,8 @@
                 </tbody>
             </table>
             <p class="board-note">
-                The page you were travelling to doesn't exist. It may have moved, or it
-                never left the depot. Please choose another departure. We apologise for
+                The page you were traveling to doesn't exist. It may have moved, or it
+                never left the depot. Please choose another departure. We apologize for
                 any inconvenience.
             </p>
         </section>
@@ -282,7 +282,7 @@
         (function () {
             "use strict";
 
-            // The address that wasn't found, as the cancelled destination.
+            // The address that wasn't found, as the canceled destination.
             const lost = document.getElementById("lost");
             let path = decodeURIComponent(location.pathname) || "/";
             if (path.length > 26) path = path.slice(0, 25) + "…";

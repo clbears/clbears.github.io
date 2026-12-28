@@ -17,7 +17,7 @@
 // Nothing print-related downloads for someone just browsing. Preparation
 // (the QR library, and on projects.html the project details and photos)
 // starts on a sign of printing: Cmd/Ctrl held down, or the pointer leaving
-// through the top of the window towards the File menu. Cmd+P only waits —
+// through the top of the window toward the File menu. Cmd+P only waits —
 // briefly, with a progress cursor — if that isn't finished yet.
 (function () {
     "use strict";
