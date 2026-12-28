@@ -951,7 +951,7 @@ body:has(#printPortfolio) > footer {
 
 /* ===================================
    Paper — a log post
-   A centred serif column; the writing side of the site, so DM Serif Text.
+   A centered serif column; the writing side of the site, so DM Serif Text.
    =================================== */
 :where(#post) * {
     font-family: inherit;
